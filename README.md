@@ -1,5 +1,3 @@
-[中文版本](https://github.com/cloudreve/cloudreve/blob/master/README_zh-CN.md)
-
 <h1 align="center">
   <img src="assets/public/static/img/header-banner.png" alt="PixelDrive" width="100%"/>
 </h1>
