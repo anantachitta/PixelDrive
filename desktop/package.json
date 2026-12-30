@@ -1,0 +1,112 @@
+{
+  "name": "pixeldrive-desktop",
+  "version": "4.50.0",
+  "description": "PixelDrive Desktop App with Fluent UI, System Tray & Local Folder Sync",
+  "author": "PixelDrive, Anantachitta",
+  "license": "GPL-3.0",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc && electron .",
+    "pack:dir": "npm run build && electron-builder --win --dir",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:win:store": "npm run build && electron-builder --win appx",
+    "dist:win:all": "npm run build && electron-builder --win nsis appx",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dist:mac:store": "npm run build && electron-builder --mac mas"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  },
+  "build": {
+    "appId": "com.anantachitta.pixeldrive.desktop",
+    "productName": "PixelDrive",
+    "copyright": "Copyright © 2026 PixelDrive, Anantachitta",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**/*",
+      {
+        "from": "../assets/build",
+        "to": "renderer"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "PixelDrive Protocol",
+        "schemes": [
+          "pixeldrive"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build-resources/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "appx",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "appx": {
+      "applicationId": "PixelDrive.Desktop",
+      "identityName": "Anantachitta.PixelDrive",
+      "publisher": "CN=00000000-0000-0000-0000-000000000000",
+      "publisherDisplayName": "PixelDrive, Anantachitta",
+      "displayName": "PixelDrive",
+      "backgroundColor": "#111418",
+      "languages": [
+        "en-US"
+      ],
+      "showNameOnTiles": true,
+      "setBuildNumber": false
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build-resources/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": [
+        "dmg",
+        "mas"
+      ]
+    },
+    "mas": {
+      "hardenedRuntime": false,
+      "entitlements": "build-resources/entitlements.mas.plist",
+      "entitlementsInherit": "build-resources/entitlements.mas.inherit.plist",
+      "provisioningProfile": "build-resources/embedded.provisionprofile"
+    },
+    "linux": {
+      "category": "Utility",
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

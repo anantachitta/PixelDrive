@@ -8,7 +8,7 @@ body:
       label: Self Checks
       description: "To make sure we get to you in time, please check the following :)"
       options:
-        - label: I have read the [Contributing Guide](https://docs.cloudreve.org/api/contributing) and [Language Policy](https://github.com/cloudreve/cloudreve/discussions/3335).
+        - label: I have read the [Contributing Guide](https://docs.anantachitta.com/api/contributing) and [Language Policy](https://github.com/cloudreve/cloudreve/discussions/3335).
           required: true
         - label: I have searched for existing issues [search for existing issues](https://github.com/cloudreve/cloudreve/issues), including closed ones.
           required: true

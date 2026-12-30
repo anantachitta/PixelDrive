@@ -1,0 +1,37 @@
+{
+  "name": "pixeldrive-android",
+  "version": "4.50.0",
+  "private": true,
+  "description": "PixelDrive Android App powered by Capacitor sharing assets/build",
+  "scripts": {
+    "init:android": "cap add android",
+    "init:ios": "cap add ios",
+    "assets:generate": "capacitor-assets generate --android --assetPath resources",
+    "assets:generate:all": "capacitor-assets generate --assetPath resources",
+    "sync": "cap sync android",
+    "sync:ios": "cap sync ios",
+    "open": "cap open android",
+    "open:ios": "cap open ios",
+    "build:web": "npm --prefix ../assets run build",
+    "build:android": "npm run build:web && cap sync android",
+    "build:ios": "npm run build:web && cap sync ios",
+    "bundle:playstore": "npm run build:android && cd android && ./gradlew bundleRelease",
+    "apk:release": "npm run build:android && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/network": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0",
+    "typescript": "^5.7.2"
+  }
+}

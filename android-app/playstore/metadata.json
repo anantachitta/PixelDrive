@@ -1,0 +1,12 @@
+{
+  "appId": "com.anantachitta.pixeldrive",
+  "owner": "PixelDrive, Anantachitta",
+  "title": "PixelDrive — Cloud Storage",
+  "shortDescription": "Self-hosted cloud drive with Fluent UI, instant photo backup, and multi-cloud sync.",
+  "fullDescription": "PixelDrive gives you fast, private access to your self-hosted files, photos, videos, and shared workspaces. Enjoy quick-access filters, real-time sync status, offline-ready file previews, and seamless sharing.",
+  "category": "PRODUCTIVITY",
+  "defaultLanguage": "en-US",
+  "targetSdkVersion": 35,
+  "minSdkVersion": 24,
+  "privacyPolicyUrl": "https://example.com/privacy"
+}

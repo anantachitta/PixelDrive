@@ -1,11 +1,7 @@
 [中文版本](https://github.com/cloudreve/cloudreve/blob/master/README_zh-CN.md)
 
 <h1 align="center">
-  <br>
-  <a href="https://cloudreve.org/" alt="logo" ><img src="https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo192.png" width="150"/></a>
-  <br>
-  Cloudreve
-  <br>
+  <img src="assets/public/static/img/header-banner.png" alt="PixelDrive" width="100%"/>
 </h1>
 <h4 align="center">Self-hosted file management system with multi-cloud support.</h4>
 
@@ -25,10 +21,10 @@
   </a>
 </p>
 <p align="center">
-  <a href="https://cloudreve.org">Homepage</a> •
-  <a href="https://demo.cloudreve.org">Try it</a> •
+  <a href="https://anantachitta.com">Homepage</a> •
+  <a href="https://pixeldrive.anantachitta.com">Try it</a> •
   <a href="https://github.com/cloudreve/cloudreve/discussions">Discussion</a> •
-  <a href="https://docs.cloudreve.org">Documents</a> •
+  <a href="https://docs.anantachitta.com">Documents</a> •
   <a href="https://github.com/cloudreve/cloudreve/releases">Download</a> •
   <a href="https://t.me/cloudreve_official">Telegram</a> •
   <a href="https://discord.com/invite/WTpMFpZT76">Discord</a>
@@ -54,17 +50,17 @@
 
 ## :hammer_and_wrench: Deploy
 
-To deploy Cloudreve, you can refer to [Getting started](https://docs.cloudreve.org/overview/quickstart) for a quick local deployment to test.
+To deploy Cloudreve, you can refer to [Getting started](https://docs.anantachitta.com/overview/quickstart) for a quick local deployment to test.
 
-When you're ready to deploy Cloudreve to a production environment, you can refer to [Deploy](https://docs.cloudreve.org/overview/deploy/) for a complete deployment.
+When you're ready to deploy Cloudreve to a production environment, you can refer to [Deploy](https://docs.anantachitta.com/overview/deploy/) for a complete deployment.
 
 ## :gear: Build
 
-Please refer to [Build](https://docs.cloudreve.org/overview/build/) for how to build Cloudreve from source code.
+Please refer to [Build](https://docs.anantachitta.com/overview/build/) for how to build Cloudreve from source code.
 
 ## :rocket: Contributing
 
-If you're interested in contributing to Cloudreve, please refer to [Contributing](https://docs.cloudreve.org/api/contributing/) for how to contribute to Cloudreve.
+If you're interested in contributing to Cloudreve, please refer to [Contributing](https://docs.anantachitta.com/api/contributing/) for how to contribute to Cloudreve.
 
 ## :alembic: Stacks
 
