@@ -1,0 +1,13 @@
+.git
+.github
+**/node_modules
+**/dist
+**/release
+assets/build
+android-app/android
+android-app/ios
+**/*.jks
+**/*.keystore
+*.exe
+*.db
+data

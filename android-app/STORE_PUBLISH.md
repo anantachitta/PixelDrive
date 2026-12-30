@@ -26,11 +26,26 @@ Copy the `XX:XX:XX:...` value after `SHA256:` and paste it into the **SHA-256 ce
 
 > **Note:** If you use **Google Play App Signing** and configure **Play App Links / OAuth**, also add the **App signing key certificate SHA-256** from **Google Play Console → Setup → App integrity → App signing** after uploading your first `.aab`.
 
-## 3. Build the Play Store App Bundle (`.aab`)
+## 3. Configure Local Signing & Verification (Gitignored)
+1. Copy the template to your local gitignored config file:
+   ```powershell
+   Copy-Item "scripts\android-signing.local.example.ps1" "scripts\android-signing.local.ps1"
+   ```
+2. Edit `scripts\android-signing.local.ps1` with your keystore path, alias, and passwords (both `*.jks`/`*.keystore` and `scripts/android-signing.local.ps1` are in `.gitignore` and must never be committed).
+3. `android-app/android/app/build.gradle` reads `PIXELDRIVE_KEYSTORE_PATH`, `PIXELDRIVE_KEYSTORE_PASSWORD`, `PIXELDRIVE_KEYSTORE_ALIAS`, and `PIXELDRIVE_KEYSTORE_ALIAS_PASSWORD` automatically during `bundleRelease`.
+
+## 4. Build & Verify the Signed Play Store App Bundle (`.aab`)
 ```powershell
-# From repository root:
-.\scripts\build-stores.ps1 -Target Android
+# From repository root (auto-selects JDK 17/21, loads local signing config, prints SHA-256, builds, and verifies with jarsigner):
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-all.ps1 -Target Android -SkipInstall -Force
 ```
+Or verify any `.aab` manually:
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.1+2-hotspot\bin\jarsigner.exe" `
+  -verify -verbose -certs "android-app\android\app\build\outputs\bundle\release\app-release.aab" | Select-Object -Last 5
+```
+*(Look for `jar verified.`.)*
+
 Or inside `android-app/`:
 ```bash
 npm install
@@ -40,7 +55,7 @@ npm run bundle:playstore    # builds assets/build, syncs Capacitor, runs ./gradl
 ```
 Output AAB: `android-app/android/app/build/outputs/bundle/release/app-release.aab`.
 
-## 4. Google Play Console Checklist
+## 5. Google Play Console Checklist
 - **App ID:** `com.anantachitta.pixeldrive` (configured in `android-app/capacitor.config.ts`).
 - **Target SDK:** Ensure `targetSdkVersion` is `35` (Android 15) in `android/variables.gradle` to meet Google Play requirements.
 - **Play App Signing:** Opt into Google Play App Signing and upload `app-release.aab` to the **Internal testing** track first.

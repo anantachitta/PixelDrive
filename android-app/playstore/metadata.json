@@ -7,6 +7,6 @@
   "category": "PRODUCTIVITY",
   "defaultLanguage": "en-US",
   "targetSdkVersion": 35,
-  "minSdkVersion": 24,
-  "privacyPolicyUrl": "https://example.com/privacy"
+  "minSdkVersion": 30,
+  "privacyPolicyUrl": "https://anantachitta.com/privacy"
 }

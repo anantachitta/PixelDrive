@@ -3,11 +3,13 @@ FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend-builder
 ARG VERSION=4.50.0
 
 WORKDIR /src/assets
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 RUN apk add --no-cache zip
 COPY assets/package.json assets/package-lock.json ./
 RUN npm install --legacy-peer-deps
 COPY assets/ ./
-RUN npm version "${VERSION}" --no-git-tag-version --allow-same-version && npm run build
+RUN node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); p.version='${VERSION}'; fs.writeFileSync('package.json', JSON.stringify(p, null, 2)+'\n');" \
+    && npm run build
 WORKDIR /src
 RUN zip -r /src/assets.zip assets/build
 

@@ -39,3 +39,12 @@ tmp/
 cloudreve
 .DS_Store
 desktop/node_modules/*
+
+# Android signing keys & local signing config (NEVER commit)
+*.jks
+*.keystore
+scripts/android-signing.local.ps1
+.build/.docker-build-stamp
+android-app/node_modules/*
+desktop/release/*
+scripts/android-signing.local.example.ps1
