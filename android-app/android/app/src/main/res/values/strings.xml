@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">PixelDrive</string>
     <string name="title_activity_main">PixelDrive</string>
-    <string name="package_name">com.anantachitta.pixeldrive</string>
-    <string name="custom_url_scheme">com.anantachitta.pixeldrive</string>
+    <string name="package_name">pixeldrive.anantachitta.com</string>
+    <string name="custom_url_scheme">pixeldrive.anantachitta.com</string>
 </resources>

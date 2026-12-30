@@ -29,7 +29,7 @@ $Config = @{
   AppName          = "PixelDrive"
   Owner            = "PixelDrive, Anantachitta"
   Version          = "4.50.0"
-  AndroidAppId     = "com.anantachitta.pixeldrive"
+  AndroidAppId     = "pixeldrive.anantachitta.com"
   DesktopAppId     = "com.anantachitta.pixeldrive.desktop"
   DockerRegistry   = "ghcr.io"
   DockerImage      = "ghcr.io/anantachitta/pixeldrive"
@@ -241,7 +241,16 @@ if ($runWindows) {
 if ($runAndroid) {
   Write-Section "5. Android Play Store (AAB)"
   $aabArtifact = "$Root\android-app\android\app\build\outputs\bundle\release\app-release.aab"
-  $androidSources = @("$Root\android-app\capacitor.config.ts", "$Root\android-app\package.json", "$Root\android-app\resources", "$Root\assets\build\index.html")
+  $androidSources = @(
+    "$Root\android-app\capacitor.config.ts",
+    "$Root\android-app\package.json",
+    "$Root\android-app\resources",
+    "$Root\android-app\android\app\build.gradle",
+    "$Root\android-app\android\variables.gradle",
+    "$Root\android-app\android\app\proguard-rules.pro",
+    "$Root\android-app\android\gradle.properties",
+    "$Root\assets\build\index.html"
+  )
   if (-not (Needs-Build $aabArtifact $androidSources)) {
     Record "Android" "SKIPPED" "Up to date (no source changes; use -Force to rebuild)"
   } elseif (-not (Has-Command "npm.cmd")) {
@@ -345,7 +354,8 @@ $Artifacts = @(
   @{ Name = "Go Backend Binary";            Path = "$Root\pixeldrive.exe" },
   @{ Name = "Windows Store AppX/MSIX";      Path = "$Root\desktop\release\$($Config.AppName) $($Config.Version).appx" },
   @{ Name = "Windows Installer (NSIS)";     Path = "$Root\desktop\release\$($Config.AppName) Setup $($Config.Version).exe" },
-  @{ Name = "Android Play Store AAB";       Path = "$Root\android-app\android\app\build\outputs\bundle\release\app-release.aab" }
+  @{ Name = "Android Play Store AAB";       Path = "$Root\android-app\android\app\build\outputs\bundle\release\app-release.aab" },
+  @{ Name = "Android ProGuard Mapping";     Path = "$Root\android-app\android\app\build\outputs\mapping\release\mapping.txt" }
 )
 foreach ($a in $Artifacts) {
   if (Test-Path $a.Path) {

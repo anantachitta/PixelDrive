@@ -1,4 +1,4 @@
-package com.anantachitta.pixeldrive;
+package pixeldrive.anantachitta.com;
 
 import com.getcapacitor.BridgeActivity;
 
