@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PixelDrive</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(0,120,212,0.2), transparent 48%), #111418;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: rgba(27,31,36,0.92);
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .badge {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #0078d4, #4cc2ff);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 22px; color: #fff; flex-shrink: 0;
+    }
+    h1 { font-size: 20px; margin: 0; font-weight: 600; }
+    .sub { font-size: 13px; color: #9aa4b2; margin: 2px 0 0; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #c9d1d9; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14); background: #0d1117; color: #fff;
+      font-size: 15px; outline: none;
+    }
+    input:focus { border-color: #4cc2ff; }
+    .err {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(244,67,54,0.12); border: 1px solid rgba(244,67,54,0.35);
+      color: #ff8a80; font-size: 12px; line-height: 1.4;
+    }
+    button {
+      margin-top: 18px; width: 100%; padding: 13px 16px; border-radius: 12px;
+      border: 0; background: #0078d4; color: #fff; font-size: 15px; font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; }
+    .hint { margin-top: 14px; font-size: 12px; color: #8b949e; text-align: center; }
+    .spinner {
+      width: 28px; height: 28px; border-radius: 50%; margin: 12px auto;
+      border: 3px solid rgba(255,255,255,0.15); border-top-color: #4cc2ff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #auto { display: none; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="badge">P</div>
+      <div>
+        <h1>PixelDrive</h1>
+        <p class="sub">Connect to your PixelDrive server</p>
+      </div>
+    </div>
+
+    <div id="auto">
+      <div class="spinner"></div>
+      <p id="autoText" class="sub">Connecting to your server...</p>
+      <button id="changeBtn" type="button" style="background:rgba(255,255,255,0.08)">Change Server URL</button>
+    </div>
+
+    <form id="form">
+      <label for="url">Server URL</label>
+      <input id="url" type="url" inputmode="url" autocapitalize="none" autocorrect="off"
+             placeholder="https://your-server.example.com" required />
+      <div id="err" class="err"></div>
+      <button id="btn" type="submit">Connect</button>
+      <p class="hint">Your server URL is stored locally on this device only.</p>
+    </form>
+  </div>
+
+  <script>
+    const KEY = "pixeldrive_server_url";
+    const form = document.getElementById("form");
+    const auto = document.getElementById("auto");
+    const autoText = document.getElementById("autoText");
+    const changeBtn = document.getElementById("changeBtn");
+    const input = document.getElementById("url");
+    const errEl = document.getElementById("err");
+    const btn = document.getElementById("btn");
+
+    function normalizeUrl(raw) {
+      const trimmed = (raw || "").trim().replace(/\/+$/, "");
+      if (!trimmed) return "";
+      const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : "https://" + trimmed;
+      const u = new URL(withScheme);
+      if (u.protocol !== "http:" && u.protocol !== "https:") {
+        throw new Error("URL must start with http:// or https://");
+      }
+      return u.origin + (u.pathname === "/" ? "" : u.pathname);
+    }
+
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.style.display = "block";
+    }
+
+    async function connectTo(rawUrl, fromAuto) {
+      errEl.style.display = "none";
+      let url;
+      try {
+        url = normalizeUrl(rawUrl);
+        if (!url) throw new Error("Please enter a server URL.");
+      } catch (e) {
+        auto.style.display = "none";
+        form.style.display = "block";
+        showError(e.message || "Invalid URL");
+        return;
+      }
+
+      if (fromAuto) {
+        auto.style.display = "block";
+        form.style.display = "none";
+        autoText.textContent = "Connecting to " + url + "...";
+      } else {
+        btn.disabled = true;
+        btn.textContent = "Connecting...";
+      }
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(url + "/api/v4/site/ping", { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("Server returned HTTP " + res.status);
+        const json = await res.json();
+        if (json.code !== 0) throw new Error(json.msg || "Not a valid PixelDrive server.");
+        localStorage.setItem(KEY, url);
+        window.location.replace(url);
+      } catch (e) {
+        auto.style.display = "none";
+        form.style.display = "block";
+        input.value = url;
+        btn.disabled = false;
+        btn.textContent = "Connect";
+        showError("Could not reach " + url + " (" + (e.message || e) + ")");
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      connectTo(input.value, false);
+    });
+
+    changeBtn.addEventListener("click", () => {
+      localStorage.removeItem(KEY);
+      auto.style.display = "none";
+      form.style.display = "block";
+      input.focus();
+    });
+
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      input.value = saved;
+      connectTo(saved, true);
+    }
+  </script>
+</body>
+</html>

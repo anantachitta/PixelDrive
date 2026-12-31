@@ -36,7 +36,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/pdfviewer.html/, /^\/api\/(.+)/, /^\/f\/(.+)/, /^\/s\/(.+)/],
       },
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
     }),
     viteStaticCopy({

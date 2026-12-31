@@ -2,13 +2,7 @@ import { Chip, Grid2, Typography, styled } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
 import ProDialog from "../../Admin/Common/ProDialog";
 
-export const ProChip = styled(Chip)(({ theme }) => ({
-  marginLeft: 8,
-  height: "20px",
-  fontSize: "12px",
-  background: `linear-gradient(45deg, ${theme.palette.primary.main} 30%, ${theme.palette.primary.light} 90%)`,
-  color: theme.palette.primary.contrastText,
-}));
+export const ProChip = (_props: any) => null;
 
 export interface SettingFormProps {
   title?: React.ReactNode;
@@ -43,15 +37,7 @@ const SettingForm = ({
     }
   }, [anchorId]);
 
-  const handleProClick = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (pro) {
-        e.stopPropagation();
-        setProOpen(true);
-      }
-    },
-    [pro],
-  );
+  const handleProClick = useCallback((_e: React.MouseEvent<HTMLDivElement>) => {}, []);
 
   const inner = (
     <>

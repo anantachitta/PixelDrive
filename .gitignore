@@ -43,6 +43,7 @@ desktop/node_modules/*
 # Android signing keys & local signing config (NEVER commit)
 *.jks
 *.keystore
+*.pem
 scripts/android-signing.local.ps1
 .build/.docker-build-stamp
 android-app/node_modules/*

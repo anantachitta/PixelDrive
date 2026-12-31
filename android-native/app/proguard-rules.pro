@@ -1,0 +1,4 @@
+-keep class com.anantachitta.pixeldrive.** { *; }
+-dontwarn okhttp3.**
+-dontwarn androidx.media3.**
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod

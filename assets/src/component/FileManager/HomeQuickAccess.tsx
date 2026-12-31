@@ -133,25 +133,11 @@ const HomeQuickAccess = ({ index }: { index: number }) => {
                 borderRadius: "999px",
                 fontWeight: active ? 600 : 500,
                 px: 0.5,
-                bgcolor: active
-                  ? theme.palette.primary.main
-                  : theme.palette.mode === "light"
-                    ? "rgba(0, 0, 0, 0.035)"
-                    : "rgba(255, 255, 255, 0.05)",
+                bgcolor: active ? theme.palette.primary.main : theme.palette.action.hover,
                 color: active ? theme.palette.primary.contrastText : theme.palette.text.primary,
-                border: `1px solid ${
-                  active
-                    ? theme.palette.primary.main
-                    : theme.palette.mode === "light"
-                      ? "rgba(0, 0, 0, 0.06)"
-                      : "rgba(255, 255, 255, 0.08)"
-                }`,
+                border: `1px solid ${active ? theme.palette.primary.main : theme.palette.divider}`,
                 "&:hover": {
-                  bgcolor: active
-                    ? theme.palette.primary.dark
-                    : theme.palette.mode === "light"
-                      ? "rgba(0, 120, 212, 0.08)"
-                      : "rgba(76, 194, 255, 0.12)",
+                  bgcolor: active ? theme.palette.primary.dark : theme.palette.action.selected,
                 },
               }}
             />

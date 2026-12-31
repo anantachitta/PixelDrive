@@ -30,6 +30,7 @@ var serverCmd = &cobra.Command{
 		logger := dep.Logger()
 
 		server.PrintBanner()
+		logger.Info("Starting PixelDrive v%s (commit #%s, pro=%t)", constants.BackendVersion, constants.LastCommit, constants.IsProBool)
 
 		// Graceful shutdown after received signal.
 		sigChan := make(chan os.Signal, 1)

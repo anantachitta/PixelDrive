@@ -49,8 +49,9 @@ const NavBarFrame = ({ variant }: NavBarFrameProps) => {
     <PageVariantContext.Provider value={variant ?? PageVariant.default}>
       <Box
         sx={{
-          bgcolor: (theme) => (theme.palette.mode === "light" ? theme.palette.grey[100] : theme.palette.grey[900]),
+          bgcolor: (theme) => theme.palette.background.default,
           display: "flex",
+          minHeight: "100vh",
         }}
       >
         <DndProvider backend={HTML5Backend}>

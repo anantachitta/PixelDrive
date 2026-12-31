@@ -211,6 +211,27 @@ export const router = createBrowserRouter([
                   return { Component: FileSystem };
                 },
               },
+              {
+                path: "event",
+                async lazy() {
+                  let { EventLogPage } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: EventLogPage };
+                },
+              },
+              {
+                path: "abuse",
+                async lazy() {
+                  let { AbuseReportPage } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: AbuseReportPage };
+                },
+              },
+              {
+                path: "payment",
+                async lazy() {
+                  let { OrdersPage } = await import("../component/Admin/AdminBundle.tsx");
+                  return { Component: OrdersPage };
+                },
+              },
             ],
           },
           {

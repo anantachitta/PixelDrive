@@ -131,68 +131,100 @@ export const getEventName = (eventType: number): string => {
 const Events = () => {
   const { t } = useTranslation("dashboard");
   const { formRef, setSettings, values } = useContext(SettingContext);
-  const [proOpen, setProOpen] = useState(false);
 
-  const handleProClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setProOpen(true);
+  const enabledSet = (() => {
+    try {
+      const parsed = JSON.parse(values.audit_log_events || "[]");
+      return new Set<number>(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set<number>();
+    }
+  })();
+
+  const saveSet = (next: Set<number>) => {
+    setSettings({
+      audit_log_events: JSON.stringify(Array.from(next).sort((a, b) => a - b)),
+    });
+  };
+
+  const toggleEvent = (eventType: number) => {
+    const next = new Set(enabledSet);
+    if (next.has(eventType)) next.delete(eventType);
+    else next.add(eventType);
+    saveSet(next);
+  };
+
+  const toggleCategory = (events: number[]) => {
+    const allChecked = events.every((e) => enabledSet.has(e));
+    const next = new Set(enabledSet);
+    for (const e of events) {
+      if (allChecked) next.delete(e);
+      else next.add(e);
+    }
+    saveSet(next);
   };
 
   return (
     <Box component={"form"} ref={formRef} onSubmit={(e) => e.preventDefault()}>
-      <ProDialog open={proOpen} onClose={() => setProOpen(false)} />
       <Stack spacing={5}>
         <SettingSection>
           <Typography variant="h6" sx={{ display: "flex", alignItems: "center" }}>
-            {t("settings.auditLog")} <ProChip label="Pro" color="primary" size="small" />
+            {t("settings.auditLog")}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
             {t("settings.auditLogDes")}
           </Typography>
 
-          {Object.entries(eventCategories).map(([categoryKey, category]) => (
-            <SettingSection key={categoryKey} onClick={handleProClick}>
-              <Box>
-                <Typography variant="subtitle1">{t(category.title)}</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(category.description)}
-                </Typography>
-              </Box>
+          {Object.entries(eventCategories).map(([categoryKey, category]) => {
+            const allChecked = category.events.every((e) => enabledSet.has(e));
+            return (
+              <SettingSection key={categoryKey}>
+                <Box>
+                  <Typography variant="subtitle1">{t(category.title)}</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {t(category.description)}
+                  </Typography>
+                </Box>
 
-              <SettingSectionContent>
-                <FormControl component="fieldset">
-                  <FormGroup>
-                    <FormControlLabel
-                      slotProps={{
-                        typography: {
-                          variant: "body2",
-                        },
-                      }}
-                      control={<Checkbox size={"small"} checked={false} />}
-                      label={t("settings.toggleAll")}
-                    />
-                    <NoMarginHelperText>{t("settings.toggleAllDes")}</NoMarginHelperText>
-                  </FormGroup>
-                </FormControl>
-                <Grid container spacing={1}>
-                  {category.events.map((eventType) => (
-                    <Grid item xs={12} sm={6} md={4} lg={3} key={eventType}>
+                <SettingSectionContent>
+                  <FormControl component="fieldset">
+                    <FormGroup>
                       <FormControlLabel
-                        slotProps={{
-                          typography: {
-                            variant: "body2",
-                          },
-                        }}
-                        control={<Checkbox size={"small"} checked={false} />}
-                        label={t(`settings.event.${getEventName(eventType)}`, getEventName(eventType))}
+                        slotProps={{ typography: { variant: "body2" } }}
+                        control={
+                          <Checkbox
+                            size={"small"}
+                            checked={allChecked}
+                            onChange={() => toggleCategory(category.events)}
+                          />
+                        }
+                        label={t("settings.toggleAll")}
                       />
-                    </Grid>
-                  ))}
-                </Grid>
-              </SettingSectionContent>
-              <Divider sx={{ mt: 1 }} />
-            </SettingSection>
-          ))}
+                      <NoMarginHelperText>{t("settings.toggleAllDes")}</NoMarginHelperText>
+                    </FormGroup>
+                  </FormControl>
+                  <Grid container spacing={1}>
+                    {category.events.map((eventType) => (
+                      <Grid item xs={12} sm={6} md={4} lg={3} key={eventType}>
+                        <FormControlLabel
+                          slotProps={{ typography: { variant: "body2" } }}
+                          control={
+                            <Checkbox
+                              size={"small"}
+                              checked={enabledSet.has(eventType)}
+                              onChange={() => toggleEvent(eventType)}
+                            />
+                          }
+                          label={t(`settings.event.${getEventName(eventType)}`, getEventName(eventType))}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                </SettingSectionContent>
+                <Divider sx={{ mt: 1 }} />
+              </SettingSection>
+            );
+          })}
         </SettingSection>
       </Stack>
     </Box>

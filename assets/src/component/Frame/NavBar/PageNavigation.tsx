@@ -211,19 +211,16 @@ AdminNavigationItems = [
     label: "dashboard:vas.orders",
     icon: [PaymentFilled, Payment],
     path: "/admin/payment",
-    pro: true,
   },
   {
     label: "dashboard:nav.events",
     icon: [SendLoggingFilled, SendLogging],
     path: "/admin/event",
-    pro: true,
   },
   {
     label: "dashboard:nav.abuseReport",
     icon: [Warning, WarningOutlined],
     path: "/admin/abuse",
-    pro: true,
   },
   {
     label: "dashboard:nav.oauthClients",

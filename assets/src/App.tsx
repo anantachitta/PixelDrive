@@ -202,7 +202,7 @@ export const useGeneratedTheme = (preferedDark?: boolean, subTheme?: boolean) =>
 
     const t = createTheme(applyThemeWithOverrides(themeConfig));
     if (!subTheme) {
-      changeThemeColor(themeConfig?.palette?.mode === "light" ? t.palette.grey[100] : t.palette.grey[900]);
+      changeThemeColor(t.palette.background.default);
     }
     return t;
   }, [prefersDarkMode, preferredTheme, defaultTheme, themes, darkMode]);
@@ -346,6 +346,31 @@ const AppContent = () => {
   return (
     <>
       <CssBaseline />
+      <GlobalStyles
+        styles={`
+          input:-webkit-autofill,
+          input:-webkit-autofill:hover,
+          input:-webkit-autofill:focus,
+          input:-webkit-autofill:active,
+          input:-internal-autofill-selected {
+            -webkit-text-fill-color: ${theme.palette.text.primary} !important;
+            caret-color: ${theme.palette.text.primary} !important;
+            border-radius: 0 !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            transition: background-color 999999s ease-in-out 0s !important;
+          }
+          .MuiOutlinedInput-root .MuiOutlinedInput-input {
+            border-radius: 0 !important;
+          }
+          input::-ms-reveal,
+          input::-ms-clear {
+            display: none !important;
+          }
+        `}
+      />
       <GlobalStyles
         styles={() => ({
           html: {

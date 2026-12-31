@@ -455,8 +455,10 @@ const EmailLogin = ({ oauthConsent }: SignInProps) => {
 
   return (
     <Box sx={{ overflow: "hidden" }}>
-      <Typography variant={"h6"}>{phaseConfig.title}</Typography>
-      <Box component={"form"} sx={{ mt: 1 }} onSubmit={submit}>
+      <Typography variant={"subtitle1"} fontWeight={600} sx={{ fontSize: "1.05rem" }}>
+        {phaseConfig.title}
+      </Typography>
+      <Box component={"form"} sx={{ mt: 0.75 }} onSubmit={submit}>
         <SwitchTransition>
           <CSSTransition
             addEndListener={(node, done) => node.addEventListener("transitionend", done, false)}

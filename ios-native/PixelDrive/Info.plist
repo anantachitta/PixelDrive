@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>PixelDrive</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.anantachitta.pixeldrive</string>
+    <key>CFBundleShortVersionString</key>
+    <string>4.52.0</string>
+    <key>CFBundleVersion</key>
+    <string>6</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>pixelsync</string>
+        <string>pixelmelody</string>
+    </array>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>pixeldrive</string>
+            </array>
+        </dict>
+    </array>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+    </array>
+</dict>
+</plist>

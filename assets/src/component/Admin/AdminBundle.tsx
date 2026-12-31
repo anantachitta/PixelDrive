@@ -13,15 +13,20 @@ import ShareList from "./Share/ShareList";
 import EditStoragePolicy from "./StoragePolicy/EditStoragePolicy/EditStoragePolicy";
 import OauthCallback from "./StoragePolicy/OauthCallback";
 import StoragePolicySetting from "./StoragePolicy/StoragePolicySetting";
+import AbuseReportPage from "./Extensions/AbuseReportPage";
+import EventLogPage from "./Extensions/EventLogPage";
+import OrdersPage from "./Extensions/OrdersPage";
 import TaskList from "./Task/TaskList";
 import UserSetting from "./User/UserSetting";
 
 export {
+  AbuseReportPage,
   EditGroup,
   EditNode,
   EditOAuthClient,
   EditStoragePolicy,
   EntitySetting,
+  EventLogPage,
   FileSetting,
   FileSystem,
   GroupSetting,
@@ -29,6 +34,7 @@ export {
   NodeSetting,
   OAuthClientSetting,
   OauthCallback,
+  OrdersPage,
   Settings,
   ShareList,
   StoragePolicySetting,

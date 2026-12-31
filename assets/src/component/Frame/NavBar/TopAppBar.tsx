@@ -1,7 +1,7 @@
 import { AppBarProps as MuiAppBarProps } from "@mui/material/AppBar";
 import { AppBar, Box, Collapse, IconButton, Stack, Toolbar, Tooltip, useMediaQuery, useTheme } from "@mui/material";
-import { Close, CropSquare, Menu, Minimize } from "@mui/icons-material";
-import { getDesktopBridge, isDesktopApp } from "../../../util/platform.ts";
+import { Menu } from "@mui/icons-material";
+import { isDesktopApp } from "../../../util/platform.ts";
 import { useAppDispatch, useAppSelector } from "../../../redux/hooks.ts";
 import { setDrawerOpen, setMobileDrawerOpen } from "../../../redux/globalStateSlice.ts";
 import NewButton from "../../FileManager/NewButton.tsx";
@@ -36,7 +36,7 @@ const TopAppBar = () => {
   const musicPlayer = useAppSelector((state) => state.globalState.musicPlayer);
   const [mobileMenuAnchor, setMobileMenuAnchor] = useState<null | HTMLElement>(null);
 
-  const appBarBg = theme.palette.mode === "light" ? theme.palette.grey[100] : theme.palette.grey[900];
+  const appBarBg = theme.palette.background.default;
   const isLogin = !!SessionManager.currentLoginOrNull();
 
   const onMobileMenuClicked = (e: React.MouseEvent<HTMLElement>) => {
@@ -115,6 +115,7 @@ const TopAppBar = () => {
           sx={{
             alignItems: "center",
             WebkitAppRegion: "no-drag",
+            pr: isDesktopApp() ? "138px" : 0,
           }}
           spacing={isMobile ? 1 : 0}
         >
@@ -131,24 +132,6 @@ const TopAppBar = () => {
                 </Tooltip>
               )}
               <UserAction />
-              {isDesktopApp() && (
-                <Stack direction="row" spacing={0.25} sx={{ ml: 1 }}>
-                  <IconButton size="small" onClick={() => getDesktopBridge()?.minimize()} aria-label="minimize">
-                    <Minimize fontSize="small" />
-                  </IconButton>
-                  <IconButton size="small" onClick={() => getDesktopBridge()?.maximize()} aria-label="maximize">
-                    <CropSquare sx={{ fontSize: 16 }} />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    onClick={() => getDesktopBridge()?.close()}
-                    aria-label="close"
-                    sx={{ "&:hover": { bgcolor: "error.main", color: "error.contrastText" } }}
-                  >
-                    <Close fontSize="small" />
-                  </IconButton>
-                </Stack>
-              )}
             </>
           ) : (
             <>

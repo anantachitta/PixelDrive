@@ -51,10 +51,7 @@ const MobileBottomNav = () => {
         right: 0,
         zIndex: theme.zIndex.appBar,
         borderTop: `1px solid ${theme.palette.divider}`,
-        backgroundColor:
-          theme.palette.mode === "light" ? "rgba(255, 255, 255, 0.9)" : "rgba(22, 26, 32, 0.9)",
-        backdropFilter: "blur(20px) saturate(160%)",
-        WebkitBackdropFilter: "blur(20px) saturate(160%)",
+        backgroundColor: theme.palette.background.paper,
         pb: "env(safe-area-inset-bottom)",
       }}
     >

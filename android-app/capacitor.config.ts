@@ -3,9 +3,12 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const isDev = process.env.CAPACITOR_DEV === "true";
 
 const config: CapacitorConfig = {
-  appId: "pixeldrive.anantachitta.com",
+  appId: "com.anantachitta.pixeldrive",
   appName: "PixelDrive",
-  webDir: "../assets/build",
+  // Uses the zero-hardcoded-URL launcher screen (works for both Android & iOS).
+  // Users enter their own PixelDrive server URL on first launch; it is verified
+  // via /api/v4/site/ping and saved locally in localStorage.
+  webDir: "launcher",
   server: {
     androidScheme: "https",
     cleartext: isDev,
@@ -30,7 +33,7 @@ const config: CapacitorConfig = {
   plugins: {
     SplashScreen: {
       launchAutoHide: true,
-      launchShowDuration: 1200,
+      launchShowDuration: 1000,
       backgroundColor: "#111418",
       showSpinner: false,
     },

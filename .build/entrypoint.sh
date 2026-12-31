@@ -1,2 +1,3 @@
+#!/bin/sh
 supervisord -c ./aria2.supervisor.conf
-./pixeldrive
+exec ./pixeldrive

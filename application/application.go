@@ -144,7 +144,7 @@ func (s *server) Start() error {
 
 	// 如果启用了SSL
 	if s.config.SSL().CertPath != "" {
-		s.logger.Info("Listening to %q", s.config.SSL().Listen)
+		s.logger.Info("PixelDrive v%s listening on %q (TLS)", constants.BackendVersion, s.config.SSL().Listen)
 		s.server.Addr = s.config.SSL().Listen
 		if err := s.server.ListenAndServeTLS(s.config.SSL().CertPath, s.config.SSL().KeyPath); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			return fmt.Errorf("failed to listen to %q: %w", s.config.SSL().Listen, err)
@@ -162,7 +162,7 @@ func (s *server) Start() error {
 			}
 		}
 
-		s.logger.Info("Listening to %q", s.config.Unix().Listen)
+		s.logger.Info("PixelDrive v%s listening on %q (Unix)", constants.BackendVersion, s.config.Unix().Listen)
 		if err := s.runUnix(s.server); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			return fmt.Errorf("failed to listen to %q: %w", s.config.Unix().Listen, err)
 		}
@@ -170,7 +170,7 @@ func (s *server) Start() error {
 		return nil
 	}
 
-	s.logger.Info("Listening to %q", s.config.System().Listen)
+	s.logger.Info("PixelDrive v%s listening on %q", constants.BackendVersion, s.config.System().Listen)
 	s.server.Addr = s.config.System().Listen
 	if err := s.server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return fmt.Errorf("failed to listen to %q: %w", s.config.System().Listen, err)

@@ -1,6 +1,6 @@
 services:
   pixeldrive:
-    image: ghcr.io/anantachitta/pixeldrive:4.50.0
+    image: ghcr.io/anantachitta/pixeldrive:4.53.0
     container_name: pixeldrive-backend
     depends_on:
       - postgresql

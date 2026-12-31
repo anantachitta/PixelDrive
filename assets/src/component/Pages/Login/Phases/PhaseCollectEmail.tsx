@@ -66,8 +66,9 @@ const PhaseCollectEmail = ({ email, setEmail, control, onOAuthPasskeyLogin }: Ph
 
   return (
     <>
-      <FormControl variant="standard" margin="normal" required fullWidth>
+      <FormControl variant="standard" margin="dense" required fullWidth>
         <OutlineIconTextField
+          size="small"
           label={t("login.email")}
           variant={"outlined"}
           inputProps={{

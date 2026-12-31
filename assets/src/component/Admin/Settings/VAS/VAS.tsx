@@ -40,10 +40,7 @@ const VAS = () => {
   const storageProducts = useMemo(() => values.storage_products || "[]", [values.storage_products]);
   const groupSellData = useMemo(() => values.group_sell_data || "[]", [values.group_sell_data]);
 
-  const onProClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setProOpen(true);
-  };
+  const onProClick = (_e: React.MouseEvent<HTMLDivElement>) => {};
 
   return (
     <Box component={"form"} ref={formRef}>
@@ -56,7 +53,15 @@ const VAS = () => {
           <SettingSectionContent onClick={onProClick}>
             <SettingForm lgWidth={5}>
               <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.enableCredit")} />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={values.score_enabled === "1" || values.score_enabled === "true"}
+                      onChange={(e) => setSettings({ score_enabled: e.target.checked ? "1" : "0" })}
+                    />
+                  }
+                  label={t("settings.enableCredit")}
+                />
                 <NoMarginHelperText>{t("settings.enableCreditDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
@@ -64,14 +69,22 @@ const VAS = () => {
             <Stack spacing={2}>
               <SettingForm title={t("settings.creditPrice")} lgWidth={5}>
                 <FormControl fullWidth>
-                  <DenseFilledTextField type="number" slotProps={{ input: { readOnly: true } }} value={1} />
+                  <DenseFilledTextField
+                    type="number"
+                    value={values.score_price ?? "1"}
+                    onChange={(e) => setSettings({ score_price: e.target.value })}
+                  />
                   <NoMarginHelperText>{t("settings.creditPriceDes")}</NoMarginHelperText>
                 </FormControl>
               </SettingForm>
 
               <SettingForm title={t("settings.shareScoreRate")} lgWidth={5}>
                 <FormControl fullWidth>
-                  <DenseFilledTextField type="number" value={80} slotProps={{ input: { readOnly: true } }} />
+                  <DenseFilledTextField
+                    type="number"
+                    value={values.share_score_rate ?? "80"}
+                    onChange={(e) => setSettings({ share_score_rate: e.target.value })}
+                  />
                   <NoMarginHelperText>{t("settings.shareScoreRateDes")}</NoMarginHelperText>
                 </FormControl>
               </SettingForm>
@@ -79,14 +92,21 @@ const VAS = () => {
 
             <SettingForm title={t("vas.banBufferPeriod")} lgWidth={5}>
               <FormControl fullWidth>
-                <DenseFilledTextField type="number" slotProps={{ input: { readOnly: true } }} value={864000} />
+                <DenseFilledTextField
+                  type="number"
+                  value={values.ban_buffer_period ?? "864000"}
+                  onChange={(e) => setSettings({ ban_buffer_period: e.target.value })}
+                />
                 <NoMarginHelperText>{t("vas.banBufferPeriodDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
 
             <SettingForm title={t("settings.cronNotifyUser")} lgWidth={5}>
               <FormControl fullWidth>
-                <DenseFilledTextField value={"@every 1h"} slotProps={{ input: { readOnly: true } }} />
+                <DenseFilledTextField
+                  value={values.cron_notify_user ?? "@every 1h"}
+                  onChange={(e) => setSettings({ cron_notify_user: e.target.value })}
+                />
                 <NoMarginHelperText>
                   <Trans
                     i18nKey="settings.cronDes"
@@ -102,7 +122,10 @@ const VAS = () => {
 
             <SettingForm title={t("settings.cronBanUser")} lgWidth={5}>
               <FormControl fullWidth>
-                <DenseFilledTextField value={"@every 1h"} slotProps={{ input: { readOnly: true } }} />
+                <DenseFilledTextField
+                  value={values.cron_ban_user ?? "@every 1h"}
+                  onChange={(e) => setSettings({ cron_ban_user: e.target.value })}
+                />
                 <NoMarginHelperText>
                   <Trans
                     i18nKey="settings.cronDes"
@@ -118,14 +141,30 @@ const VAS = () => {
 
             <SettingForm lgWidth={5}>
               <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.anonymousPurchase")} />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={values.anonymous_purchase === "1" || values.anonymous_purchase === "true"}
+                      onChange={(e) => setSettings({ anonymous_purchase: e.target.checked ? "1" : "0" })}
+                    />
+                  }
+                  label={t("settings.anonymousPurchase")}
+                />
                 <NoMarginHelperText>{t("settings.anonymousPurchaseDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>
 
             <SettingForm lgWidth={5}>
               <FormControl fullWidth>
-                <FormControlLabel control={<Switch checked={false} />} label={t("settings.shopNavEnabled")} />
+                <FormControlLabel
+                  control={
+                    <Switch
+                      checked={values.shop_nav_enabled === "1" || values.shop_nav_enabled === "true"}
+                      onChange={(e) => setSettings({ shop_nav_enabled: e.target.checked ? "1" : "0" })}
+                    />
+                  }
+                  label={t("settings.shopNavEnabled")}
+                />
                 <NoMarginHelperText>{t("settings.shopNavEnabledDes")}</NoMarginHelperText>
               </FormControl>
             </SettingForm>

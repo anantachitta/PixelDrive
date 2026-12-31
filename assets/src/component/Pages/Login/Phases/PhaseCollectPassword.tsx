@@ -1,4 +1,6 @@
-import { Divider, FormControl, Link, Stack, Typography } from "@mui/material";
+import { VisibilityOffOutlined, VisibilityOutlined } from "@mui/icons-material";
+import { Divider, FormControl, IconButton, InputAdornment, Link, Stack, Tooltip, Typography } from "@mui/material";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoginResponse, PrepareLoginResponse } from "../../../../api/user.ts";
 import { useAppSelector } from "../../../../redux/hooks.ts";
@@ -33,32 +35,58 @@ const PhaseCollectPassword = ({
 }: PhaseCollectPasswordProps) => {
   const { t } = useTranslation();
   const { login_captcha, authn } = useAppSelector((state) => state.siteConfig.login.config);
+  const [showPassword, setShowPassword] = useState(false);
 
   const moreOptions = loginOptions?.webauthn_enabled && authn;
   return (
     <>
       {loginOptions?.password_enabled && (
         <>
-          <Typography color={"text.secondary"}>{t("login.enterPasswordHint", { email: email })}</Typography>
-          <FormControl variant="standard" margin="normal" required fullWidth>
+          <Typography variant="body2" color={"text.secondary"} noWrap sx={{ mb: 0.5 }}>
+            {email}
+          </Typography>
+          <FormControl variant="standard" margin="dense" required fullWidth>
             <OutlineIconTextField
               autoFocus={true}
+              size="small"
               variant={"outlined"}
               label={t("login.password")}
               inputProps={{
                 name: "password",
-                type: "password",
+                type: showPassword ? "text" : "password",
                 id: "password",
                 required: "true",
                 maxLength: 128,
                 minLength: 4,
               }}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <Tooltip title={showPassword ? "Hide password" : "Show password"}>
+                      <IconButton
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        onClick={() => setShowPassword((v) => !v)}
+                        onMouseDown={(e) => e.preventDefault()}
+                        edge="end"
+                        size="small"
+                        sx={{ color: "text.secondary" }}
+                      >
+                        {showPassword ? (
+                          <VisibilityOffOutlined fontSize="small" />
+                        ) : (
+                          <VisibilityOutlined fontSize="small" />
+                        )}
+                      </IconButton>
+                    </Tooltip>
+                  </InputAdornment>
+                ),
+              }}
               onChange={(e) => setPwd(e.target.value)}
               icon={<Password />}
               value={pwd}
-              autoComplete={"true"}
+              autoComplete={"current-password"}
             />
-            <Link sx={{ mt: 1 }} underline="hover" variant="body2" href={"#"} onClick={onForget}>
+            <Link sx={{ mt: 0.75, alignSelf: "flex-start" }} underline="hover" variant="caption" href={"#"} onClick={onForget}>
               {t("login.forgetPassword")}
             </Link>
           </FormControl>

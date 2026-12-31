@@ -1,6 +1,6 @@
 # Stage 1: Build PixelDrive frontend assets and package assets.zip
 FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend-builder
-ARG VERSION=4.50.0
+ARG VERSION=4.53.0
 
 WORKDIR /src/assets
 ENV NODE_OPTIONS="--max-old-space-size=4096"
@@ -17,7 +17,7 @@ RUN zip -r /src/assets.zip assets/build
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS backend-builder
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
-ARG VERSION=4.50.0
+ARG VERSION=4.53.0
 ARG COMMIT=000000
 
 WORKDIR /src
@@ -51,7 +51,7 @@ ENV CR_ENABLE_ARIA2=1 \
 COPY .build/aria2.supervisor.conf .build/entrypoint.sh ./
 COPY --from=backend-builder /out/pixeldrive ./pixeldrive
 
-RUN chmod +x ./pixeldrive ./entrypoint.sh
+RUN sed -i 's/\r$//' ./entrypoint.sh ./aria2.supervisor.conf && chmod +x ./pixeldrive ./entrypoint.sh
 
 EXPOSE 5212 443 6888 6888/udp
 

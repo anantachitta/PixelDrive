@@ -24,8 +24,11 @@ const Loading = () => {
 
 const HeadlessFrame = () => {
   const loading = useAppSelector((state) => state.globalState.loading.headlessFrame);
-  const { headless_footer, headless_bottom } = useAppSelector(
-    (state) => state.siteConfig.basic?.config?.custom_html ?? {},
+  const headless_footer = useAppSelector(
+    (state) => state.siteConfig.basic?.config?.custom_html?.headless_footer,
+  );
+  const headless_bottom = useAppSelector(
+    (state) => state.siteConfig.basic?.config?.custom_html?.headless_bottom,
   );
   const oauthApp = useAppSelector((state) => state.globalState.oauthApp);
   const oauthAppLoading = useAppSelector((state) => state.globalState.oauthAppLoading);
@@ -36,8 +39,7 @@ const HeadlessFrame = () => {
   return (
     <Box
       sx={{
-        backgroundColor: (theme) =>
-          theme.palette.mode === "light" ? theme.palette.grey[100] : theme.palette.grey[900],
+        backgroundColor: (theme) => theme.palette.background.default,
         flexGrow: 1,
         height: "100vh",
         overflow: "auto",
@@ -70,13 +72,13 @@ const HeadlessFrame = () => {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  mb: 2,
+                  mb: 1.5,
                 }}
               >
                 <Logo
                   sx={{
-                    maxWidth: "40%",
-                    maxHeight: "40px",
+                    maxWidth: "45%",
+                    maxHeight: "30px",
                   }}
                 />
                 {/* 语言切换按钮 */}

@@ -6,6 +6,10 @@
 assets/build
 android-app/android
 android-app/ios
+android-native
+ios-native
+desktop
+application/statics/assets.zip
 **/*.jks
 **/*.keystore
 *.exe

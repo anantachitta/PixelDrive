@@ -278,6 +278,8 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 				controllers.FromUri[basic.GetSettingService](basic.GetSettingParamCtx{}),
 				controllers.SiteConfig,
 			)
+			// Public abuse report submission
+			site.POST("abuse", controllers.CreateAbuseReport)
 		}
 
 		// User authentication
@@ -881,6 +883,32 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
 					controllers.FromQuery[adminsvc.SummaryService](adminsvc.SummaryParamCtx{}),
 					controllers.AdminSummary,
 				)
+
+				// PixelDrive native audit & system events
+				eventsGroup := admin.Group("events")
+				{
+					eventsGroup.GET("", controllers.AdminListEvents)
+					eventsGroup.POST("", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminCreateEvent)
+					eventsGroup.DELETE("", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminClearEvents)
+				}
+
+				// PixelDrive native abuse report triage
+				abuseGroup := admin.Group("abuse")
+				{
+					abuseGroup.GET("", controllers.AdminListAbuse)
+					abuseGroup.POST("", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.CreateAbuseReport)
+					abuseGroup.PATCH(":id", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminUpdateAbuse)
+					abuseGroup.DELETE(":id", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminDeleteAbuse)
+				}
+
+				// PixelDrive native storage plan orders
+				ordersGroup := admin.Group("orders")
+				{
+					ordersGroup.GET("", controllers.AdminListOrders)
+					ordersGroup.POST("", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminCreateOrder)
+					ordersGroup.PATCH(":id", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminUpdateOrder)
+					ordersGroup.DELETE(":id", middleware.RequiredScopes(types.ScopeAdminWrite), controllers.AdminDeleteOrder)
+				}
 
 				settings := admin.Group("settings")
 				{

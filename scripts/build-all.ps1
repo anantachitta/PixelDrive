@@ -28,8 +28,8 @@ param(
 $Config = @{
   AppName          = "PixelDrive"
   Owner            = "PixelDrive, Anantachitta"
-  Version          = "4.50.0"
-  AndroidAppId     = "pixeldrive.anantachitta.com"
+  Version          = "4.53.0"
+  AndroidAppId     = "com.anantachitta.pixeldrive"
   DesktopAppId     = "com.anantachitta.pixeldrive.desktop"
   DockerRegistry   = "ghcr.io"
   DockerImage      = "ghcr.io/anantachitta/pixeldrive"
@@ -132,22 +132,23 @@ if ($runBackend) {
   } elseif (-not (Has-Command "go")) {
     Record "Backend" "SKIPPED" "'go' not installed locally - built automatically in .github/workflows/docker-ghcr.yml"
   } else {
-    # Ensure application/statics/assets.zip exists with 'assets/build/*' prefix
+    # Ensure application/statics/assets.zip exists with POSIX forward-slash 'assets/build/*' entries
     $zipPath = "$Root\application\statics\assets.zip"
     if (Test-Path "$Root\assets\build") {
       if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
-      Push-Location $Root
+      Add-Type -AssemblyName System.IO.Compression
       Add-Type -AssemblyName System.IO.Compression.FileSystem
-      [System.IO.Compression.ZipFile]::CreateFromDirectory("$Root\assets\build", "$env:TEMP\pd_assets_tmp.zip")
-      # Re-pack with assets/build/ prefix if needed via tar or python/node, or zip directly with Compress-Archive on staged folder
-      $stageDir = "$env:TEMP\pd_zip_stage"
-      if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
-      New-Item -ItemType Directory -Force -Path "$stageDir\assets" | Out-Null
-      Copy-Item "$Root\assets\build" "$stageDir\assets\build" -Recurse
-      [System.IO.Compression.ZipFile]::CreateFromDirectory($stageDir, $zipPath)
-      Remove-Item $stageDir -Recurse -Force
-      Remove-Item "$env:TEMP\pd_assets_tmp.zip" -Force -ErrorAction SilentlyContinue
-      Pop-Location
+      $buildDir = (Resolve-Path "$Root\assets\build").Path
+      $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+      try {
+        Get-ChildItem -Path $buildDir -Recurse -File | ForEach-Object {
+          $rel = $_.FullName.Substring($buildDir.Length).TrimStart('\', '/') -replace '\\', '/'
+          $entryName = "assets/build/$rel"
+          [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+      } finally {
+        $zip.Dispose()
+      }
     }
     $commit = (git -C $Root rev-parse --short HEAD 2>$null)
     if (-not $commit) { $commit = "000000" }
@@ -243,6 +244,7 @@ if ($runAndroid) {
   $aabArtifact = "$Root\android-app\android\app\build\outputs\bundle\release\app-release.aab"
   $androidSources = @(
     "$Root\android-app\capacitor.config.ts",
+    "$Root\android-app\launcher",
     "$Root\android-app\package.json",
     "$Root\android-app\resources",
     "$Root\android-app\android\app\build.gradle",
